@@ -9,7 +9,7 @@ if  not os.path.isdir(path):
     os.mkdir(path)
 (width,height)=(130,100)
 face_cascade=cv2.CascadeClassifier(haar_file)
-webcam=cv2.VideoCapture(1)
+webcam=cv2.VideoCapture(0)
 count=1
 
 while count<30:
