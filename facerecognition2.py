@@ -36,6 +36,16 @@ while True:
     faces=face_cascade.detectMultiScale(gray,1.3,5)
     for (x,y,w,h) in faces:
         cv2.rectangle(im,(x,y),(x+w,y+h),(123,234,198),2)
-        face=gray[gray[y:y + h, x:x + w]]
+        face=gray[y:y + h, x:x + w]
         faceresize=cv2.resize(face,(width,height))
-        
+        prediction=model.predict(faceresize)
+        cv2.rectangle(im,(x,y),(x+w,y+h),(0,255,0),3)
+        if prediction[1]<500:
+            cv2.putText(im,names[prediction[0]]+" - "+str(prediction[1]),(x,y),cv2.FONT_HERSHEY_SCRIPT_SIMPLEX,1,(255,0,0))
+        else:
+            cv2.putText(im,"Unidentified",(x,y),cv2.FONT_HERSHEY_SCRIPT_SIMPLEX,1,(255,0,0))
+    cv2.imshow("facedetection",im)
+
+    key=cv2.waitKey(10)
+    if key==27:
+        break

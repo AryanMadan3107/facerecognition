@@ -3,7 +3,7 @@ import os
 
 haar_file=cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
 dataset="Lessson 8/dataset"
-subdata="Aryan"
+subdata="Raman"
 path=os.path.join(dataset,subdata)
 if  not os.path.isdir(path):
     os.mkdir(path)
